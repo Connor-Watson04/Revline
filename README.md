@@ -13,7 +13,15 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Create your test accounts file
+
+   The login screen checks against `src/data/test-accounts.json`, which is git-ignored so real passwords never get committed. Copy the example and change the details:
+
+   ```bash
+   cp src/data/test-accounts.example.json src/data/test-accounts.json
+   ```
+
+3. Start the app
 
    ```bash
    npx expo start
