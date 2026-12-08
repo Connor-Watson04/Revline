@@ -1,4 +1,7 @@
-# Welcome to your Expo app 👋
+# Revline
+This is a project for my learning in React Native for a social media platform focussed on the car community
+
+## Expo setup
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
