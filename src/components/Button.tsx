@@ -1,4 +1,4 @@
-import { colors, fontWeight, radius } from "@/constants/theme";
+import { colors, fontWeight, radius, spacing } from "@/constants/theme";
 import { Pressable, Text, type TextStyle, type ViewStyle } from "react-native";
 
 type ButtonType = "Primary" | "Secondary" | "Tertiary";
@@ -37,7 +37,7 @@ export default function Button({ title, onPress, type = "Primary" }: ButtonProps
                 pressed && { opacity: 0.8 },                                                              
             ]}
         >
-            <Text style={[{ fontSize: 20, fontWeight: fontWeight.bold }, look.label]}>{title}</Text>
+            <Text style={[{ fontSize: 20, fontWeight: fontWeight.bold}, look.label]}>{title}</Text>
         </Pressable>
     )
 }

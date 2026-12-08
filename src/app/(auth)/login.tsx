@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link } from 'expo-router';
 import { colors, fontSize, fontWeight, spacing } from '@/constants/theme';
 import { RevlineLogo } from '@/components/revline-logo';
 import Input from '@/components/Input';
@@ -10,11 +11,24 @@ import { useAuth } from '@/context/auth-context';
 
 export default function LoginScreen() {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background, paddingHorizontal: spacing.xl, paddingTop: spacing.lg }}>
-      <RevlineLogo width={185} />
-      <LoginTitle />
-      <LoginForm />
-      <Text style={{marginTop: spacing.sm, alignSelf: 'center', color: colors.text, fontSize: fontSize.caption}}>New to Revline? <Text style={{color: colors.accent}}>Sign up</Text></Text>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      {/* padding: pushes the content up above the keyboard (needed on iOS and Android) */}
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+        {/* ScrollView: if it still doesn't fit, you can scroll to the button */}
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.xl }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+        >
+          <RevlineLogo width={185} />
+          <LoginTitle />
+          <LoginForm />
+          <Text style={{marginTop: spacing.md, alignSelf: 'center', color: colors.text, fontSize: fontSize.caption}}>
+            New to Revline?{' '}
+            <Link href="/signup" style={{color: colors.accent}}>Sign up</Link>
+          </Text>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
