@@ -4,10 +4,12 @@ export const colors = {
     surface: '#1C1C1E',
     surfaceRaised: '#2A2A2D',
     border: '#2E2E31',
+    borderStrong: '#5E5E63',
 
-    // Text
+    // Components
     text: '#FFFFFF',
     textMuted: '#A1A1A6',
+    input:'#89898a',
 
     // Brand
     accent: '#C6FF3D',
@@ -19,33 +21,33 @@ export const colors = {
 } as const;
 
 export const spacing = {
-    '2xs': '4',
-    'xs': '8',
-    'sm': '12',
-    'md': '16',
-    'lg': '24',
-    'xl': '32',
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+    xxl: 32,
 } as const;
 
 export const radius = {
-    'xs': '8',
-    'sm': '12',
-    'md': '16',
-    'full': '999',
+    xs: 8,
+    sm: 12,
+    md: 16,
+    full: 999,
 } as const;
 
 export const fontSize = {
+    heading: 34,
     wordmark: 28,
-    title: 17,
-    body: 15,
-    caption: 13,
+    title: 22,
+    body: 18,
+    caption: 16,
     label: 12,
 } as const;
 
 export const fontWeight = {
-    wordmark: 800,
-    title: 600,
-    body: 400,
-    label: 600,
+    regular: '400',
+    semibold: '600',
+    bold: '700',
+    heavy: '800',
 } as const;
-
