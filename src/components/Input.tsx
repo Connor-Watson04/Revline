@@ -3,6 +3,7 @@ import { useState } from "react";
 import { colors, fontSize, fontWeight, radius, spacing } from "@/constants/theme";
 import { Pressable, TextInput, View, Text, type TextInputProps } from "react-native";
 import { SymbolView } from "expo-symbols";
+import { Link, type Href } from "expo-router";
 
 import type { InputType } from "@/validation/input-rules";
 
@@ -10,6 +11,7 @@ type InputProps = {
     placeHolder?: string;
     label?: string;
     type?: InputType;
+    actionLink?: Href;
     actionText?: string;
     value: string;
     onChangeText: (text: string) => void;
@@ -26,8 +28,7 @@ const typeSettings: Record<InputType, TextInputProps> = {
     tel: { inputMode: 'tel', autoComplete: 'tel' },
 };
 
-export default function Input({placeHolder, label, type = 'text', actionText, value, onChangeText, error}: InputProps) {
-    // Password boxes get an eye button; this remembers whether the password is showing
+export default function Input({placeHolder, label, type = 'text',actionLink, actionText, value, onChangeText, error}: InputProps) {
     const isPassword = type === 'password' || type === 'newPassword';
     const [showPassword, setShowPassword] = useState(false);
 
@@ -53,11 +54,11 @@ export default function Input({placeHolder, label, type = 'text', actionText, va
                     placeholder={placeHolder}
                     placeholderTextColor={colors.textMuted}
                     {...typeSettings[type]}
-                    secureTextEntry={isPassword && !showPassword}   // dots, unless the eye has been tapped
+                    secureTextEntry={isPassword && !showPassword}
                     value={value}
                     onChangeText={onChangeText}
                     style={{
-                        flex: 1,               // fill the row, leaving room for the eye
+                        flex: 1,               
                         height: '100%',
                         color: colors.text,
                         fontSize: fontSize.body,
@@ -84,7 +85,7 @@ export default function Input({placeHolder, label, type = 'text', actionText, va
 
             {/* if error display error text, if actionText display actionText*/}
             {error ? <Text style={{color: colors.danger, fontSize: fontSize.caption}}>{error}</Text> : null}
-            {actionText ? <Text style={{alignSelf: 'flex-end', color: colors.accent}}>{actionText}</Text> : null}
+            {actionText && actionLink ? <Link href={actionLink} style={{alignSelf: 'flex-end', color: colors.accent}}>{actionText}</Link> : null}
         </View>
     )
 }

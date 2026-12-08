@@ -36,11 +36,16 @@ describe('<Input />', () => {
     expect(screen.getByText('Enter a valid email address')).toBeOnTheScreen();
   });
 
-  it('shows the action text only when it is given', async () => {
+  it('shows the action link only when it has both text and a link', async () => {
     const { rerender } = await render(<Input label="Password" value="" onChangeText={noop} />);
     expect(screen.queryByText('Forgot Password?')).not.toBeOnTheScreen();
 
     await rerender(<Input label="Password" value="" onChangeText={noop} actionText="Forgot Password?" />);
+    expect(screen.queryByText('Forgot Password?')).not.toBeOnTheScreen();
+
+    await rerender(
+      <Input label="Password" value="" onChangeText={noop} actionText="Forgot Password?" actionLink="/forgot-password" />,
+    );
     expect(screen.getByText('Forgot Password?')).toBeOnTheScreen();
   });
 

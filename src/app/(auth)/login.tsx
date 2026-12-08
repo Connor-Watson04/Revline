@@ -66,7 +66,7 @@ function LoginForm() {
     <View style={{ marginTop: spacing.xxl, gap: spacing.xl }}>
       <Input type='email' placeHolder='you@example.com' label='Email'
         value={email} onChangeText={setEmail} error={emailError} />
-      <Input type='password' placeHolder='Enter your password' label='Password' actionText='Forgot Password?'
+      <Input type='password' placeHolder='Enter your password' label='Password' actionLink='/forgot-password' actionText='Forgot Password?'
         value={password} onChangeText={setPassword} error={passwordError} />
       <Button title='Log in' type='Primary' onPress={submitForm} />
     </View>
