@@ -3,7 +3,6 @@ import { KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { colors, fontSize, fontWeight, spacing } from '@/constants/theme';
-import { RevlineLogo } from '@/components/revline-logo';
 import Input from '@/components/Input';
 import Button from '@/components/Button';
 import { validateInput } from '@/validation/input-rules';
@@ -19,7 +18,6 @@ export default function forgottenPassword() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
-          <RevlineLogo width={185} />
           <ForgotTitle />
           <ForgotForm />
           {/* Button has no style prop, so this View adds the gap above it */}

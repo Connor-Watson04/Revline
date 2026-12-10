@@ -3,7 +3,6 @@ import { KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link } from 'expo-router';
 import { colors, fontSize, fontWeight, spacing } from '@/constants/theme';
-import { RevlineLogo } from '@/components/revline-logo';
 import Input from '@/components/Input';
 import Button from '@/components/Button';
 import { validateInput } from '@/validation/input-rules';
@@ -20,7 +19,6 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
-          <RevlineLogo width={185} />
           <LoginTitle />
           <LoginForm />
           <Text style={{marginTop: spacing.md, alignSelf: 'center', color: colors.text, fontSize: fontSize.caption}}>

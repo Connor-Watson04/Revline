@@ -3,7 +3,6 @@ import { Link } from 'expo-router';
 import { KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fontSize, fontWeight, spacing } from '@/constants/theme';
-import { RevlineLogo } from '@/components/revline-logo';
 import { validateInput } from '@/validation/input-rules';
 import { useAuth } from '@/context/auth-context';
 import Input from '@/components/Input';
@@ -21,7 +20,6 @@ export default function SignUpScreen() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
-          <RevlineLogo width={185} />
           <SignUpTitle />
           <SignUpForm />
           <Text style={{marginTop: spacing.md, alignSelf: 'center', color: colors.text, fontSize: fontSize.caption}}>

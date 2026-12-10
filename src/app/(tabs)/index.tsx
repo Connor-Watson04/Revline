@@ -1,10 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { colors, fontSize, spacing } from '@/constants/theme';
 
 export default function Index() {
   return (
     <View style={styles.screen}>
-      <Text style={styles.title}>REVLINE</Text>
     </View>
   );
 }
