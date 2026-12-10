@@ -3,6 +3,7 @@ import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 import { colors, fontSize, radius, spacing } from "@/constants/theme";
 import { useAuth } from "@/context/auth-context";
 import { getUser, type UserProfile } from "@/api/users";
+import MyCarBlock from "@/components/Profile/MyCarBlock";
 
 export default function ProfileScreen() {
     const { user } = useAuth();                                    // who's logged in
@@ -27,30 +28,35 @@ export default function ProfileScreen() {
             {loading ? (
                 <ActivityIndicator color={colors.accent} />
             ) : (
-                <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.lg }}>
-                    <View
-                        style={{
-                            width: 64,
-                            height: 64,
-                            borderRadius: radius.full,
-                            backgroundColor: colors.surfaceRaised,
-                            justifyContent: "center",
-                            alignItems: "center",
-                        }}
-                    >
-                        <Text style={{ color: colors.text, fontSize: fontSize.title, fontWeight: "700" }}>
-                            {profile?.initials ?? user?.username.slice(0, 2).toUpperCase()}
-                        </Text>
+                    <View>
+                        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.lg, marginBottom: spacing.lg }}>
+                            <View
+                                style={{
+                                    width: 64,
+                                    height: 64,
+                                    borderRadius: radius.full,
+                                    backgroundColor: colors.surfaceRaised,
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                }}
+                            >
+                                <Text style={{ color: colors.text, fontSize: fontSize.title, fontWeight: "700" }}>
+                                    {profile?.initials ?? user?.username.slice(0, 2).toUpperCase()}
+                                </Text>
+                            </View>
+                            <View style={{ flex: 1, gap: spacing.xs }}>
+                                <Text style={{ color: colors.text, fontSize: fontSize.body, fontWeight: "700" }}>
+                                    {profile?.username ?? user?.username}
+                                </Text>
+                                {profile?.location ? (
+                                    <Text style={{ color: colors.textMuted, fontSize: fontSize.caption }}>{profile.location}</Text>
+                                ) : null}
+                                </View>
+                        </View>
+                        <View style={{marginTop: spacing.lg}}>
+                            <MyCarBlock />
+                        </View>
                     </View>
-                    <View style={{ flex: 1, gap: spacing.xs }}>
-                        <Text style={{ color: colors.text, fontSize: fontSize.body, fontWeight: "700" }}>
-                            {profile?.username ?? user?.username}
-                        </Text>
-                        {profile?.location ? (
-                            <Text style={{ color: colors.textMuted, fontSize: fontSize.caption }}>{profile.location}</Text>
-                        ) : null}
-                    </View>
-                </View>
             )}
         </ScrollView>
     );

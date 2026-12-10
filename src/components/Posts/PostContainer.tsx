@@ -1,7 +1,8 @@
 import { colors, fontSize, radius, spacing } from "@/constants/theme";
 import { View, Text } from "react-native";
 import { ReactNode } from "react";
-import Animated, { css } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
+import { pulseAnimation } from "@/components/Reusable/LoadingImage";
 
 type PostProps = {
   initials?: string;
@@ -14,25 +15,11 @@ type PostContainerProps = PostProps & {   // & = "PostProps plus these extra fie
   children: ReactNode;
 };
 
-// Same as Tailwind's animate-pulse: fade to half opacity and back, every 2 seconds, forever
-const pulse = css.keyframes({
-  "0%": { opacity: 1 },
-  "50%": { opacity: 0.5 },
-  "100%": { opacity: 1 },
-});
-
-const pulseAnimation = {
-  animationName: pulse,
-  animationDuration: "2s",
-  animationIterationCount: "infinite",
-  animationTimingFunction: "ease-in-out",
-} as const;
-
 export default function PostContainer({ initials, name, location, loading, children }: PostContainerProps) {
   return (
     <View style={{ padding: spacing.md }}>
       <PostHeader initials={initials} name={name} location={location} loading={loading} />
-      <PostBody loading={loading}>{children}</PostBody>
+      <PostBody>{children}</PostBody>
     </View>
   );
 }
@@ -72,10 +59,10 @@ function PostHeader({ initials, name, location, loading }: PostProps) {
   );
 }
 
-function PostBody({ children, loading }: { children: ReactNode; loading?: boolean }) {
+function PostBody({ children }: { children: ReactNode }) {
   return (
     <View style={{ width: "100%", aspectRatio: 3 / 2, borderRadius: radius.md, overflow: "hidden" }}>
-      {loading ? <Animated.View style={[pulseAnimation, { flex: 1 }]}>{children}</Animated.View> : children}
+      {children}
     </View>
   );
 }
