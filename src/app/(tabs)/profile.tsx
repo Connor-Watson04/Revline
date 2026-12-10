@@ -4,6 +4,7 @@ import { colors, fontSize, radius, spacing } from "@/constants/theme";
 import { useAuth } from "@/context/auth-context";
 import { getUser, type UserProfile } from "@/api/users";
 import MyCarBlock from "@/components/Profile/MyCarBlock";
+import ProfilePosts from "@/components/Profile/ProfilePosts";
 
 export default function ProfileScreen() {
     const { user } = useAuth();                                    // who's logged in
@@ -53,8 +54,11 @@ export default function ProfileScreen() {
                                 ) : null}
                                 </View>
                         </View>
-                        <View style={{marginTop: spacing.lg}}>
+                        <View style={{marginVertical: spacing.xl}}>
                             <MyCarBlock />
+                        </View>
+                        <View>
+                            <ProfilePosts />
                         </View>
                     </View>
             )}
