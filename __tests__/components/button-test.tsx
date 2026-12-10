@@ -1,5 +1,5 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
-import Button from '@/components/Button';
+import Button from '@/components/Reusable/Button';
 
 describe('<Button />', () => {
   it('shows its title', async () => {

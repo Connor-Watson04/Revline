@@ -3,8 +3,8 @@ import { KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link } from 'expo-router';
 import { colors, fontSize, fontWeight, spacing } from '@/constants/theme';
-import Input from '@/components/Input';
-import Button from '@/components/Button';
+import Input from '@/components/Reusable/Input';
+import Button from '@/components/Reusable/Button';
 import { validateInput } from '@/validation/input-rules';
 import { useAuth } from '@/context/auth-context';
 

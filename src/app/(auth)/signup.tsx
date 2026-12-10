@@ -5,8 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fontSize, fontWeight, spacing } from '@/constants/theme';
 import { validateInput } from '@/validation/input-rules';
 import { useAuth } from '@/context/auth-context';
-import Input from '@/components/Input';
-import Button from '@/components/Button';
+import Input from '@/components/Reusable/Input';
+import Button from '@/components/Reusable/Button';
 
 
 export default function SignUpScreen() {

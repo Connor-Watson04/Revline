@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { AuthProvider, useAuth } from '@/context/auth-context';
-import { RevlineLogo } from '@/components/revline-logo';
+import { RevlineLogo } from '@/components/Reusable/revline-logo';
 import { colors } from '@/constants/theme';
 
 export default function RootLayout() {

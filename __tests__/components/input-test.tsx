@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { render, screen, userEvent } from '@testing-library/react-native';
-import Input from '@/components/Input';
+import Input from '@/components/Reusable/Input';
 
 // A do-nothing function to pass as onChangeText when a test doesn't care about typing
 const noop = () => {};
